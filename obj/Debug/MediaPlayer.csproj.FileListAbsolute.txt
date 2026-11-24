@@ -1,0 +1,10 @@
+C:\Users\Yungxrist\source\repos\MediaPlayer\MediaPlayer\bin\Debug\MediaPlayer.exe.config
+C:\Users\Yungxrist\source\repos\MediaPlayer\MediaPlayer\bin\Debug\MediaPlayer.exe
+C:\Users\Yungxrist\source\repos\MediaPlayer\MediaPlayer\bin\Debug\MediaPlayer.pdb
+C:\Users\Yungxrist\source\repos\MediaPlayer\MediaPlayer\obj\Debug\MediaPlayer.csproj.AssemblyReference.cache
+C:\Users\Yungxrist\source\repos\MediaPlayer\MediaPlayer\obj\Debug\MediaPlayer.Form1.resources
+C:\Users\Yungxrist\source\repos\MediaPlayer\MediaPlayer\obj\Debug\MediaPlayer.Properties.Resources.resources
+C:\Users\Yungxrist\source\repos\MediaPlayer\MediaPlayer\obj\Debug\MediaPlayer.csproj.GenerateResource.cache
+C:\Users\Yungxrist\source\repos\MediaPlayer\MediaPlayer\obj\Debug\MediaPlayer.csproj.CoreCompileInputs.cache
+C:\Users\Yungxrist\source\repos\MediaPlayer\MediaPlayer\obj\Debug\MediaPlayer.exe
+C:\Users\Yungxrist\source\repos\MediaPlayer\MediaPlayer\obj\Debug\MediaPlayer.pdb
