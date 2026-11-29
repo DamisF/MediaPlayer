@@ -13,14 +13,11 @@ namespace MediaPlayer
     public partial class Form1 : Form
     {
         private ListaSimpleEnlazada Imagenes; // Instancia de la lista enlazada para almacenar imágenes
-        private Rectangle rect = new Rectangle(1500, 300, 36, 50); // Rectángulo para el área del botón "Siguiente"
-        private Image NextIcon; // Imagen del ícono del botón "Siguiente"
 
         public Form1()
         {
             InitializeComponent();
             Galeria(); // Inicializar la galería de imágenes
-            NextIcon = Properties.Resources.NextIcon; // Cargar la imagen del ícono del botón "Siguiente"
             pbImagenes.Invalidate(); // Forzar la actualización del PictureBox para dibujar el ícono del botón "Siguiente"
         }
 
