@@ -85,5 +85,18 @@ namespace MediaPlayer
             form1.Show(); // Mostrar el formulario Form1
             this.Hide(); // Ocultar el formulario actual (Form2)
         }
+
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {
+            if (lista.EstaVacia())
+            {
+                MessageBox.Show("No hay videos para eliminar.");
+                return;
+            }
+
+            lista.EliminarActual();
+            wmpVideo.Ctlcontrols.stop();
+            ActualizarPantalla();
+        }
     }
 }
