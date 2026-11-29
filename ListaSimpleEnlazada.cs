@@ -9,11 +9,12 @@ namespace MediaPlayer
 {
     internal class ListaSimpleEnlazada
     {
+        //Atributos de la clase
         private Nodo Cabeza { get; set; }
         private Nodo Actual { get; set; }
         private Nodo Ultimo { get; set; }
 
-        //Constructor de la clase ListaSimpleEnlazada
+        //Constructor de la clase
         public ListaSimpleEnlazada()
         {
             Cabeza = null;
@@ -38,6 +39,7 @@ namespace MediaPlayer
 
             // Agregar el nuevo nodo al final de la lista
             Ultimo.Siguiente = NuevoNodo;
+            NuevoNodo.Anterior = Ultimo;
             Ultimo = NuevoNodo;
 
         }
@@ -45,7 +47,7 @@ namespace MediaPlayer
         public Image ObtenerSiguienteImagen()
         {
             // Verificar si la lista está vacía
-            if (Actual == null)
+            if (Actual == null || Actual.Siguiente == null)
             {
                 return null; // No hay imágenes en la lista
             }
@@ -53,7 +55,30 @@ namespace MediaPlayer
             Image ImagenActual = Actual.Imagen;
             // Avanzar al siguiente nodo
             Actual = Actual.Siguiente;
-            return ImagenActual;
+            return Actual.Imagen;
+        }
+
+        public Image ObtenerImagenActual()
+        {
+            // Verificar si la lista está vacía
+            if (Actual == null)
+            {
+                return null; // No hay imágenes en la lista
+            }
+            // Retornar la imagen del nodo actual
+            return Actual.Imagen;
+        }
+
+        public Image ObtenerImagenAnterior()
+        {
+            // Verificar si la lista está vacía
+            if (Actual == null || Actual.Anterior == null)
+            {
+                return null; // No hay imágenes en la lista
+            }
+            // Avanzar al nodo anterior
+            Actual = Actual.Anterior;
+            return Actual.Imagen;
         }
 
         public void Reiniciar()

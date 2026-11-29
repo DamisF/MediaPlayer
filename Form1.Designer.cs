@@ -35,6 +35,7 @@
             this.btnVideos = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pbImagenes = new System.Windows.Forms.PictureBox();
+            this.btnAnterior = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pbImagenes)).BeginInit();
             this.SuspendLayout();
@@ -72,6 +73,7 @@
             this.btnImagenes.TabIndex = 4;
             this.btnImagenes.Text = "Imagenes";
             this.btnImagenes.UseVisualStyleBackColor = false;
+            this.btnImagenes.Click += new System.EventHandler(this.btnImagenes_Click);
             // 
             // btnVideos
             // 
@@ -86,6 +88,7 @@
             this.btnVideos.TabIndex = 5;
             this.btnVideos.Text = "Videos";
             this.btnVideos.UseVisualStyleBackColor = false;
+            this.btnVideos.Click += new System.EventHandler(this.btnVideos_Click);
             // 
             // pictureBox1
             // 
@@ -105,11 +108,25 @@
             this.pbImagenes.TabIndex = 0;
             this.pbImagenes.TabStop = false;
             // 
+            // btnAnterior
+            // 
+            this.btnAnterior.BackColor = System.Drawing.Color.LightGray;
+            this.btnAnterior.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btnAnterior.FlatAppearance.BorderSize = 0;
+            this.btnAnterior.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAnterior.Location = new System.Drawing.Point(320, 300);
+            this.btnAnterior.Name = "btnAnterior";
+            this.btnAnterior.Size = new System.Drawing.Size(10, 35);
+            this.btnAnterior.TabIndex = 6;
+            this.btnAnterior.UseVisualStyleBackColor = false;
+            this.btnAnterior.Click += new System.EventHandler(this.btnAnterior_Click);
+            // 
             // Form1
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(1584, 681);
+            this.Controls.Add(this.btnAnterior);
             this.Controls.Add(this.btnVideos);
             this.Controls.Add(this.btnImagenes);
             this.Controls.Add(this.pictureBox1);
@@ -135,6 +152,7 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Button btnImagenes;
         private System.Windows.Forms.Button btnVideos;
+        private System.Windows.Forms.Button btnAnterior;
     }
 }
 

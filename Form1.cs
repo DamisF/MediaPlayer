@@ -13,11 +13,15 @@ namespace MediaPlayer
     public partial class Form1 : Form
     {
         private ListaSimpleEnlazada Imagenes; // Instancia de la lista enlazada para almacenar imágenes
+        private Rectangle rect = new Rectangle(1500, 300, 36, 50); // Rectángulo para el área del botón "Siguiente"
+        private Image NextIcon; // Imagen del ícono del botón "Siguiente"
 
         public Form1()
         {
             InitializeComponent();
             Galeria(); // Inicializar la galería de imágenes
+            NextIcon = Properties.Resources.NextIcon; // Cargar la imagen del ícono del botón "Siguiente"
+            pbImagenes.Invalidate(); // Forzar la actualización del PictureBox para dibujar el ícono del botón "Siguiente"
         }
 
 
@@ -31,7 +35,7 @@ namespace MediaPlayer
             Imagenes.AgregarImagen(Properties.Resources.Image3);
 
             // Mostrar la primera imagen en el PictureBox
-            ActualizarPictureBox(Imagenes.ObtenerSiguienteImagen());
+            ActualizarPictureBox(Imagenes.ObtenerImagenActual());
 
         }
         
@@ -58,7 +62,7 @@ namespace MediaPlayer
                 {
                     // Reiniciar la galería si el usuario elige Sí
                     Imagenes.Reiniciar(); // Reiniciar el puntero Actual al inicio de la lista
-                    ActualizarPictureBox(Imagenes.ObtenerSiguienteImagen()); // Mostrar la primera imagen nuevamente
+                    ActualizarPictureBox(Imagenes.ObtenerImagenActual()); // Mostrar la primera imagen nuevamente
                 }
             }
 
@@ -67,7 +71,37 @@ namespace MediaPlayer
         private void btnReiniciar_Click(object sender, EventArgs e)
         {
             Imagenes.Reiniciar(); // Reiniciar el puntero Actual al inicio de la lista
-            ActualizarPictureBox(Imagenes.ObtenerSiguienteImagen()); // Mostrar la primera imagen nuevamente
+            ActualizarPictureBox(Imagenes.ObtenerImagenActual()); // Mostrar la primera imagen nuevamente
+        }
+
+        private void btnAnterior_Click(object sender, EventArgs e)
+        {
+
+            Image ImagenAnterior = Imagenes.ObtenerImagenAnterior();
+            if (ImagenAnterior != null)
+            {
+                // Actualizar el PictureBox con la imagen anterior
+                ActualizarPictureBox(ImagenAnterior);
+            }
+            else
+            {
+                // Si no hay más imágenes anteriores, mostrar un mensaje
+                MessageBox.Show("No hay imagenes anteriores.", "Fin de la galeria", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
+        }
+
+        private void btnVideos_Click(object sender, EventArgs e)
+        {
+            Form2 form2 = new Form2(); // Crear una instancia del formulario Form2
+            form2.FormClosed += (s, args) => this.Close(); // Cerrar el formulario actual (Form1) cuando Form2 se cierre
+            form2.Show(); // Mostrar el formulario Form2
+            this.Hide(); // Ocultar el formulario actual (Form1)
+        }
+
+        private void btnImagenes_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Ya estás en la galería de imágenes.", "Información", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
